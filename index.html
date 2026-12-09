@@ -117,7 +117,7 @@ header.nav.scrolled{background:rgba(5,11,20,.78);backdrop-filter:blur(16px);-web
 .hero-portrait{position:absolute;top:0;right:0;width:58%;height:100%;z-index:1;pointer-events:none;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 40%),linear-gradient(180deg,transparent 0,#000 14%,#000 68%,transparent 100%);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 40%),linear-gradient(180deg,transparent 0,#000 14%,#000 68%,transparent 100%);mask-composite:intersect}
-.hero-portrait img{width:100%;height:100%;object-fit:cover;object-position:60% 18%;mix-blend-mode:screen;opacity:.95;transition:transform .4s ease-out;will-change:transform}
+.hero-portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;opacity:.92;filter:saturate(1.05);transition:transform .4s ease-out;will-change:transform}
 .hero-grid{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;align-items:center;width:100%}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:7px 15px 7px 12px;border-radius:99px;border:1px solid var(--line-2);background:rgba(8,19,31,.7);backdrop-filter:blur(10px);font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;color:var(--em-3);text-transform:uppercase;margin-bottom:24px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--em-2);box-shadow:0 0 0 0 rgba(34,211,238,.6);animation:ping 2.2s infinite;flex:none}
@@ -345,9 +345,10 @@ body.lock{overflow:hidden}
   .nav-links{display:none}
   .hero{align-items:flex-start;padding-top:96px}
   .hero-grid{grid-template-columns:1fr;gap:34px}
-  .hero-portrait{width:100%;height:68svh;
-    -webkit-mask-image:linear-gradient(180deg,#000 0,#000 40%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 40%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
-  .hero-portrait img{opacity:.36;object-position:68% 4%}
+  .hero-portrait{width:100%;height:40vh;top:0;
+    -webkit-mask-image:linear-gradient(180deg,#000 0,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 62%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
+  .hero-portrait img{opacity:.95;object-position:50% 14%;filter:saturate(1.05)}
+  .hero-grid{margin-top:32vh}
   .feed{justify-self:stretch;width:100%}
     .proc,.faq{grid-template-columns:1fr}
   .proc-side{position:static}
@@ -583,7 +584,7 @@ a.slide.cta:hover .go svg{transform:translateX(4px)}
 
   <!-- HERO -->
   <section class="hero" aria-labelledby="h1">
-    <div class="hero-portrait" aria-hidden="true"><img id="portrait" src="hero-bg.webp" alt="" width="1024" height="1024" fetchpriority="high"></div>
+    <div class="hero-portrait" aria-hidden="true"><img id="portrait" src="hero-bg.webp" alt="" width="1100" height="1178" fetchpriority="high"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="pill" data-r style="--d:0"><i class="dot"></i>Sistemas a medida para tu negocio</span>
