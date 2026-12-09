@@ -293,13 +293,6 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;background:rgba(3,7,
 .nav-music svg{width:17px;height:17px}
 .nav-music:hover{transform:translateY(-1px);box-shadow:0 10px 22px -8px rgba(29,140,248,.55)}
 .nav-music.playing{color:#031225;background:var(--grad);border-color:transparent;box-shadow:0 0 0 5px rgba(34,211,238,.12)}
-.music-panel{position:fixed;top:84px;right:16px;z-index:149;width:320px;max-width:calc(100vw - 32px);border-radius:var(--r-m);border:1px solid var(--line-2);background:var(--panel-solid);box-shadow:0 30px 60px -20px rgba(0,0,0,.75);overflow:hidden;opacity:0;transform:translateY(-10px) scale(.97);pointer-events:none;transition:opacity .3s var(--ease),transform .35s var(--ease)}
-.music-panel.open{opacity:1;transform:none;pointer-events:auto}
-.music-panel-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 14px;border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-.music-panel-h span{display:inline-flex;align-items:center;gap:8px}
-.music-panel-h svg{width:15px;height:15px;color:var(--em-2)}
-.music-panel-body{min-height:60px}
-.music-panel-body iframe{display:block;width:100%;height:152px;border:0}
 
 /* Visor de demos en vivo */
 .viewer{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:clamp(0px,2.4vw,28px)}
@@ -863,14 +856,6 @@ a.slide.cta:hover .go svg{transform:translateX(4px)}
 
 <div class="sticky-cta" id="stickyCta"><a class="btn btn-primary" data-wa="sticky" href="https://wa.me/5493517548151?text=Hola%20Franco%2C%20vi%20tu%20portafolio%20y%20quiero%20agendar%20la%20reuni%C3%B3n%20de%2020%20minutos" target="_blank" rel="noopener">Agendá 20 minutos <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 
-<!-- MÚSICA DE FONDO (opcional, discreta) -->
-<div class="music-panel" id="musicPanel" hidden>
-  <div class="music-panel-h">
-    <span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-music"/></svg>Música de fondo</span>
-    <button type="button" class="v-icon" id="musicClose" aria-label="Cerrar"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
-  </div>
-  <div class="music-panel-body" id="musicBody"></div>
-</div>
 
 <!-- VISOR DE DEMOS EN VIVO -->
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Demo en vivo" hidden>
@@ -1249,31 +1234,29 @@ a.slide.cta:hover .go svg{transform:translateX(4px)}
   
   /* ---------- Música de fondo (widget discreto) ---------- */
   (function music() {
-    const fab = $("#musicFab"), panel = $("#musicPanel"), body = $("#musicBody"), close = $("#musicClose");
-    if (!fab || !panel) return;
-    let loaded = false;
-    function open() {
-      if (!loaded) {
-        const f = document.createElement("iframe");
-        f.src = "https://www.udio.com/embed/sZN28ampVQUYzVeGXaqP4k?embedVariant=default&utm_source=generator&autoplay=1";
-        f.allow = "encrypted-media; autoplay";
-        f.loading = "lazy";
-        body.appendChild(f);
-        loaded = true;
-      }
-      panel.hidden = false;
-      requestAnimationFrame(() => panel.classList.add("open"));
+    const fab = $("#musicFab");
+    if (!fab) return;
+    let frame = null;
+    function play() {
+      frame = document.createElement("iframe");
+      frame.src = "https://www.udio.com/embed/sZN28ampVQUYzVeGXaqP4k?embedVariant=default&utm_source=generator&autoplay=1";
+      frame.allow = "encrypted-media; autoplay";
+      frame.loading = "lazy";
+      frame.setAttribute("aria-hidden", "true");
+      frame.tabIndex = -1;
+      frame.style.cssText = "position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;border:0";
+      document.body.appendChild(frame);
       fab.classList.add("playing");
       fab.setAttribute("aria-pressed", "true");
+      fab.title = "Pausar música de fondo";
     }
-    function close_() {
-      panel.classList.remove("open");
+    function stop() {
+      if (frame) { frame.remove(); frame = null; }
       fab.classList.remove("playing");
       fab.setAttribute("aria-pressed", "false");
-      setTimeout(() => { if (!panel.classList.contains("open")) panel.hidden = true; }, 350);
+      fab.title = "Música de fondo";
     }
-    fab.addEventListener("click", () => { panel.classList.contains("open") ? close_() : open(); });
-    close && close.addEventListener("click", close_);
+    fab.addEventListener("click", () => { frame ? stop() : play(); });
   })();
 
 /* ---------- Fondo: red de nodos que se conectan ---------- */
