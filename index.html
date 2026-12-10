@@ -3,6 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<!-- ============================================================
+     GOOGLE TAG (GA4) — Medición de visitas y eventos
+     Propiedad: "Portafolio EVOFLOW" · ID de medición: G-607ED9G0XS
+     Si alguna vez creás una propiedad nueva, el ID se cambia en
+     las dos líneas marcadas más abajo.
+     ============================================================ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-607ED9G0XS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-607ED9G0XS');
+</script>
+
 <title>EvoFlow · Sistemas y procesos a medida | Franco Zappetti</title>
 <meta name="description" content="Convierto lo que hoy hacés a mano en un sistema que trabaja por vos: cobranzas, stock, presupuestos, turnos y WhatsApp. Recorré demos reales y agendá 20 minutos.">
 <meta name="theme-color" content="#050b14">
@@ -915,6 +930,21 @@ a.slide.cta:hover .go svg{transform:translateX(4px)}
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Google Analytics (GA4): envío de eventos ---------- */
+  function track(name, params) {
+    if (typeof gtag === "function") gtag("event", name, params || {});
+  }
+  /* Clic en cualquier CTA de WhatsApp/"Agendá 20 min" (hero, nav, sticky, demos, final, etc.) */
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-wa]");
+    if (!el) return;
+    track("cta_whatsapp", {
+      ubicacion: el.dataset.wa,
+      texto_boton: (el.textContent || "").trim().replace(/\s+/g, " "),
+    });
+  });
+
   const WA = "https://wa.me/5493517548151?text=";
   const DEMOS = {"financiero": {"label": "Financiero", "url": "demos/gestion/index.html#financiero", "mode": "desktop", "note": "<b>Un solo sistema:</b> lo que cargás en un módulo aparece en los demás. Datos de ejemplo."}, "cobranza": {"label": "Cobranza", "url": "demos/gestion/index.html#cobranza", "mode": "desktop", "note": "<b>Un solo sistema:</b> lo que cargás en un módulo aparece en los demás. Datos de ejemplo."}, "stock": {"label": "Stock", "url": "demos/gestion/index.html#stock", "mode": "desktop", "note": "<b>Un solo sistema:</b> lo que cargás en un módulo aparece en los demás. Datos de ejemplo."}, "presupuestos": {"label": "Presupuestos", "url": "demos/gestion/index.html#presupuestos", "mode": "desktop", "note": "<b>Un solo sistema:</b> lo que cargás en un módulo aparece en los demás. Datos de ejemplo."}, "crm": {"label": "Seguimiento de clientes", "url": "demos/gestion/index.html#crm", "mode": "desktop", "note": "<b>Un solo sistema:</b> lo que cargás en un módulo aparece en los demás. Datos de ejemplo."}, "tareas": {"label": "Tareas", "url": "demos/gestion/index.html#tareas", "mode": "desktop", "note": "<b>Un solo sistema:</b> lo que cargás en un módulo aparece en los demás. Datos de ejemplo."}, "postventa": {"label": "Postventa", "url": "demos/gestion/index.html#postventa", "mode": "desktop", "note": "<b>Un solo sistema:</b> lo que cargás en un módulo aparece en los demás. Datos de ejemplo."}, "ortopedia": {"label": "Ortopedia", "url": "https://demo-sistema-ortopedia.netlify.app/", "mode": "desktop", "note": "Demo con datos de ejemplo: probá el semáforo de contratos y el simulador de mensajes de cobro."}, "gimnasio": {"label": "Gimnasio", "url": "https://fzappetti-cloud.github.io/DEMO-sist-CAMBIOZ/", "mode": "desktop", "note": "Demo con cuentas y datos de ejemplo: probá el panel de rutinas y la vista del alumno en sala."}, "kenay": {"label": "Estados de WhatsApp", "url": "https://fzappetti-cloud.github.io/demo-automtizacion-dist-KENAY/", "mode": "phone", "note": "<b>Simulación de demostración.</b> No es la aplicación real de WhatsApp ni tiene afiliación con WhatsApp LLC / Meta."}, "gymchat": {"label": "Chat con IA", "url": "https://chat-bot-gym-flow.fzappetti.workers.dev/", "mode": "phone", "note": "Demo con IA real: escribile como si fueras un cliente del gimnasio. La respuesta puede demorar unos segundos."}};
 
@@ -1110,6 +1140,7 @@ a.slide.cta:hover .go svg{transform:translateX(4px)}
     setDemo(key);
     $("#vClose").focus({ preventScroll: true });
     onScroll();
+    track("ver_demo", { demo: key, demo_label: (DEMOS[key] && DEMOS[key].label) || key });
   }
   function closeViewer() {
     if (viewer.hidden) return;
